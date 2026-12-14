@@ -1,0 +1,44 @@
+# Python bytecode and generated caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local caches, logs and temporary files
+.cache/
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.idea/
+.vscode/
+
+# Local APT repository
+/apt-repository/
