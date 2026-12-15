@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SoftHub
+GenericName=Software Manager
+Comment=Install, launch and manage applications on Linux
+Exec=softhub
+Icon=softhub
+Terminal=false
+Categories=System;Settings;PackageManager;
+Keywords=software;applications;packages;launcher;favorites;
+StartupNotify=true
+StartupWMClass=io.github.softhub

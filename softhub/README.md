@@ -1,5 +1,28 @@
 # SoftHub
 
+## Quick start
+
+Install the requirements for your Linux distribution listed below. From the repository root, start SoftHub with:
+
+```bash
+cd softhub
+python3 softhub.py
+```
+
+Use **Package Installer** to browse the catalogue, review an application's details, select packages, and install them. Use **Program Manager** to find and launch applications already registered with your desktop, and organize Favorites or custom categories.
+
+The source archive does not include the image and icon files. Download `Softhub_assets_and_icons.zip` separately when it is available. From the repository root, extract it and copy its files into the project:
+
+```bash
+unzip Softhub_assets_and_icons.zip -d Softhub_assets_and_icons
+cp -a Softhub_assets_and_icons/assets/. softhub/assets/
+cp -a Softhub_assets_and_icons/share/icons/. softhub/share/icons/
+```
+
+These files provide the full screenshots, thumbnails, and desktop launcher icons.
+
+## About SoftHub
+
 SoftHub is a GTK 4 desktop application with two workspaces:
 
 - **Package Installer** searches the SoftHub software catalogue, shows installation methods for all documented sources, and installs through the active supported package manager.
