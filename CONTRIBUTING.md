@@ -1,94 +1,146 @@
 # Contributing to SoftHub
 
-Thank you for considering a contribution to SoftHub.
+Thank you for your interest in contributing to SoftHub.
 
-There are two main ways to contribute. Choose the one that matches the work you want to do.
+There are two main ways to contribute:
+
+1. **Catalogue Contributions** — Add new applications or improve existing catalogue records.
+2. **SoftHub Development** — Improve the application itself, fix bugs, or add features.
+
+Choose the section that matches the type of contribution you want to make.
+
+---
 
 ## 1. Catalogue Contributions
 
-Use this path if you want to add applications, update existing application information, or improve the software catalogue.
+You can contribute to the SoftHub software catalogue without modifying the main application.
 
-### Requirements
+The catalogue uses JSONL files, where each non-empty line represents one application record.
 
-- Python 3
-- GTK 4
-- PyGObject (`python3-gi`)
-- A Linux desktop session.
+### Using the Catalogue Builder
 
-### Getting Started
+SoftHub provides a separate graphical tool for managing catalogue records.
 
-1. Open the SoftHub project directory.
-2. Launch the Catalogue Builder.
-3. Use the Builder to add or edit application records.
-4. Save your changes to the catalogue.
-5. Check the modified records before submitting your contribution.
+From the repository root, run:
 
-Do not edit catalogue files manually when the Builder supports the required changes.
+```bash
+cd softhub
+python3 data/builder.py
+```
 
-### Important Rules
+The Builder allows you to:
 
-- Use reliable sources for application information.
-- Do not invent package names, installation commands, licenses, or system requirements.
-- Do not add unsupported installation sources.
-- Check for duplicate application IDs.
-- Preserve existing records when editing a category.
-- Do not add installation commands unless their source and purpose are understood.
+- Add new applications.
+- Edit existing application records.
+- Remove applications.
+- Manage categories and subcategories.
+- Configure installation sources.
+- Manage alternative versions and hardware requirements.
 
-The Builder edits catalogue data. It does not replace the validation performed by SoftHub itself.
+### Before Editing
 
-## 2. SoftHub Development Contributions
+Read the catalogue guide:
 
-Use this path if you want to improve the application, fix bugs, add features, or modify its interface.
+`DEV_DOCS/CATALOGUE.md`
 
-### Before Changing Code
+It explains the JSONL format and the supported catalogue fields.
 
-Read the following documentation:
+**Important:** The Builder may not preserve every custom metadata field in existing records. Check the catalogue guide before editing records that contain additional metadata.
 
-- `README.md` — Project overview and user instructions.
-- `DEV_DOCS/DEVELOPMENT.md` — Development setup, project structure, and testing.
-- `DEV_DOCS/CATALOGUE.md` — Catalogue structure and data rules, when working with catalogue-related code.
-- `FILE_STRUCTURE.txt` — Complete project file and directory map.
+### Catalogue Contribution Guidelines
 
-### Development Rules
+- Use accurate application names and descriptions.
+- Provide reliable installation information.
+- Do not add untrusted installation commands.
+- Keep records consistent with the existing catalogue format.
+- Avoid duplicate application entries.
+- Check your changes before submitting them.
 
-- Keep UI code in `softhub/ui/`.
-- Keep application logic in `softhub/core/`.
-- Keep package-manager integration in `softhub/package_managers/`.
-- Keep desktop shortcut integration in `softhub/shortcuts/`.
-- Follow the existing project structure and coding patterns.
-- Do not introduce features or dependencies without understanding their impact.
-- Do not execute untrusted catalogue commands.
+---
 
-### Development Setup
+## 2. SoftHub Development
 
-Install the runtime requirements described in `README.md`, then run SoftHub from the repository root:
+If you want to work on the application itself, start by understanding its structure and development requirements.
+
+### Read the Documentation
+
+Before making changes, review:
+
+- `DEV_DOCS/DEVELOPMENT.md` — Development setup, tests and release information.
+- `DEV_DOCS/CATALOGUE.md` — Catalogue structure and data handling.
+- `AI_DOCS/PROJECT_CONTEXT.md` — Project architecture, current limitations and safe change rules.
+
+### Development Requirements
+
+SoftHub uses:
+
+- Python 3.9 or newer.
+- GTK 4.
+- PyGObject.
+- A supported Linux package manager for installation features.
+
+Refer to the README for distribution-specific installation commands.
+
+### Run SoftHub
+
+From the repository root:
 
 ```bash
 cd softhub
 python3 softhub.py
 ```
 
-### Checks Before Submitting
+### Run Tests
 
-Run the relevant checks from inside the `softhub/` directory:
+From the repository root:
 
 ```bash
+cd softhub
 python3 -m unittest discover -s tests -v
-python3 issues_test.py --check
-python3 -m compileall -q core data package_managers shortcuts ui softhub.py issues_core.py issues_test.py
 ```
 
-Also test user-visible GTK behavior on a real desktop session when the change affects dialogs, file opening, application launching, package installation, or keyboard shortcuts.
+### Development Guidelines
 
-## Pull Requests
+- Follow the existing project structure.
+- Keep changes focused and consistent with the current architecture.
+- Avoid changing unrelated features.
+- Preserve compatibility with the supported package managers.
+- Consider the behavior of both Package Installer and Program Manager.
+- Update documentation when a change affects user instructions or development procedures.
+- Add or update tests when appropriate.
 
-Every contribution should include:
+---
 
-- A clear explanation of what changed and why.
-- Steps to reproduce and verify the change.
-- Tests for logic changes.
-- Updated documentation when user-visible behavior changes.
+## 3. Submitting Your Contribution
 
-Do not include virtual environments, generated bytecode, cache folders, local logs, or personal configuration data.
+Before submitting your changes:
+
+1. Review the files you modified.
+2. Test the affected functionality.
+3. Run the available tests when appropriate.
+4. Update relevant documentation.
+5. Make sure your contribution does not include unrelated files or temporary build output.
+
+When submitting a Pull Request:
+
+- Explain what you changed.
+- Explain why the change is useful.
+- Mention any related issues.
+- Include screenshots when they help explain a UI change.
+- Clearly mention anything that has not been tested.
+
+Keep contributions focused and provide enough information for maintainers to review them.
+
+---
+
+## 4. Need Help?
+
+If you are unsure where to start:
+
+- For catalogue questions, read `DEV_DOCS/CATALOGUE.md`.
+- For development questions, read `DEV_DOCS/DEVELOPMENT.md`.
+- For project architecture and limitations, read `AI_DOCS/PROJECT_CONTEXT.md`.
+
+You can also open an issue to discuss a proposed change before working on it.
 
 Thank you for helping improve SoftHub.
