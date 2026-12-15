@@ -75,4 +75,4 @@ Main code areas:
 
 - Developer workflow and tests: [`../DEV_DOCS/DEVELOPMENT.md`](../DEV_DOCS/DEVELOPMENT.md)
 - Catalogue format: [`../DEV_DOCS/CATALOGUE.md`](../DEV_DOCS/CATALOGUE.md)
-- User-facing setup and features: [`../softhub/README.md`](../softhub/README.md)
+- User-facing setup and features: [`../README.md`](../README.md)

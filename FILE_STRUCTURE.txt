@@ -1,16 +1,20 @@
 SoftHub repository layout
 ========================
 
-The repository root contains the application source and two short documentation
-areas. AI_DOCS and DEV_DOCS intentionally live beside (not inside) softhub/.
+The repository root contains the user-facing README, MIT license, contribution
+guide and two documentation areas. The application source and its .gitignore
+live inside softhub/.
 
 .
 |-- AI_DOCS/
 |   `-- PROJECT_CONTEXT.md       Project context and safe AI change guidance
+|-- CONTRIBUTING.md              Contribution guide
 |-- DEV_DOCS/
 |   |-- DEVELOPMENT.md          Development, tests, install and release notes
 |   `-- CATALOGUE.md             Package catalogue JSONL format and maintenance
 |-- FILE_STRUCTURE.txt           This directory map
+|-- LICENSE                      MIT license
+|-- README.md                    User setup and usage
 `-- softhub/
     |-- assets/                  Application assets
     |-- core/                    Core logic and services
@@ -23,9 +27,6 @@ areas. AI_DOCS and DEV_DOCS intentionally live beside (not inside) softhub/.
     |-- ui/                      GTK interface components
     |-- .gitignore
     |-- CHANGELOG.md
-    |-- CONTRIBUTING.md
-    |-- LICENSE.txt
-    |-- README.md
     |-- builder_layout.jsonl
     |-- issues_core.py
     |-- issues_test.py
@@ -33,7 +34,7 @@ areas. AI_DOCS and DEV_DOCS intentionally live beside (not inside) softhub/.
 
 Notes
 -----
-- Keep AI_DOCS/ and DEV_DOCS/ at repository root, alongside softhub/.
-- Run the application from inside softhub/ as documented in softhub/README.md.
+- Keep README.md, LICENSE, CONTRIBUTING.md, AI_DOCS/ and DEV_DOCS/ at repository root.
+- Run the application from inside softhub/ as documented in README.md.
 - The package catalogue files in softhub/data/ are project data, not cache files.
 - Runtime caches and Python bytecode should not be committed.

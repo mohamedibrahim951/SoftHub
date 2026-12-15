@@ -32,12 +32,12 @@ The two workspaces share one application window and one visual identity.
 
 ## Documentation
 
-- [AI project context](../AI_DOCS/PROJECT_CONTEXT.md) — architecture, current limits and safe change rules.
-- [Development guide](../DEV_DOCS/DEVELOPMENT.md) — setup, tests, installation scripts and release checklist.
-- [Catalogue guide](../DEV_DOCS/CATALOGUE.md) — JSONL format and how to maintain package records.
+- [AI project context](AI_DOCS/PROJECT_CONTEXT.md) — architecture, current limits and safe change rules.
+- [Development guide](DEV_DOCS/DEVELOPMENT.md) — setup, tests, installation scripts and release checklist.
+- [Catalogue guide](DEV_DOCS/CATALOGUE.md) — JSONL format and how to maintain package records.
 - [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-- [Research references](data/RESEARCH_REFERENCES.md)
+- [Changelog](softhub/CHANGELOG.md)
+- [Research references](softhub/data/RESEARCH_REFERENCES.md)
 
 ## Supported package managers
 
@@ -99,9 +99,10 @@ python3 softhub.py
 
 ## Install the desktop launcher
 
-From the root of the extracted project, run:
+From the repository root, run:
 
 ```bash
+cd softhub
 sudo ./packaging/install.sh
 ```
 
@@ -164,6 +165,7 @@ A successful application is removed from the current selection. Failed applicati
 The catalogue editor is a separate tool. To open it, run:
 
 ```bash
+cd softhub
 python3 data/builder.py
 ```
 
@@ -173,9 +175,10 @@ The catalogue editor supports the fields shown in its form. It does not currentl
 
 ## Developer documentation
 
-Maintainers should start with [`../DEV_DOCS/DEVELOPMENT.md`](../DEV_DOCS/DEVELOPMENT.md), [`../DEV_DOCS/CATALOGUE.md`](../DEV_DOCS/CATALOGUE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md). AI-assisted maintainers should read [`../AI_DOCS/PROJECT_CONTEXT.md`](../AI_DOCS/PROJECT_CONTEXT.md). User setup and feature instructions are summarized in this README. The database issue checker can be run without opening GTK:
+Maintainers should start with [`DEV_DOCS/DEVELOPMENT.md`](DEV_DOCS/DEVELOPMENT.md), [`DEV_DOCS/CATALOGUE.md`](DEV_DOCS/CATALOGUE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md). AI-assisted maintainers should read [`AI_DOCS/PROJECT_CONTEXT.md`](AI_DOCS/PROJECT_CONTEXT.md). User setup and feature instructions are summarized in this README. The database issue checker can be run without opening GTK:
 
 ```bash
+cd softhub
 python3 issues_test.py --check
 ```
 

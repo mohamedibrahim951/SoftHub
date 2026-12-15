@@ -81,4 +81,4 @@ Before publishing, check:
 
 ## Contributing
 
-Keep changes focused, explain the behavior change, include reproduction/test steps, add tests for logic changes and update relevant documentation. Do not add unverified installation commands to the catalogue. See [`../softhub/CONTRIBUTING.md`](../softhub/CONTRIBUTING.md).
+Keep changes focused, explain the behavior change, include reproduction/test steps, add tests for logic changes and update relevant documentation. Do not add unverified installation commands to the catalogue. See [`../CONTRIBUTING.md`](../CONTRIBUTING.md).

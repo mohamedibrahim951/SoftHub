@@ -4,22 +4,24 @@ Thank you for considering a contribution.
 
 ## Before changing code
 
-- Read `README.md` and `../DEV_DOCS/DEVELOPMENT.md` and, for catalogue work, `../DEV_DOCS/CATALOGUE.md`.
-- For catalogue changes, read `../DEV_DOCS/CATALOGUE.md`.
-- Keep UI code in `ui/`, application logic in `core/`, package-manager integration in `package_managers/`, and desktop shortcut integration in `shortcuts/`.
+- Read `README.md` and `DEV_DOCS/DEVELOPMENT.md` and, for catalogue work, `DEV_DOCS/CATALOGUE.md`.
+- For catalogue changes, read `DEV_DOCS/CATALOGUE.md`.
+- Keep UI code in `softhub/ui/`, application logic in `softhub/core/`, package-manager integration in `softhub/package_managers/`, and desktop shortcut integration in `softhub/shortcuts/`.
 - Do not add commands to the catalogue unless their source and purpose are understood. Displaying a command does not authorize SoftHub to execute it.
 
 ## Development setup
 
-Install the runtime requirements for your distribution using `README.md`, then run:
+Install the runtime requirements for your distribution using `README.md`, then run from the repository root:
 
 ```bash
+cd softhub
 python3 softhub.py
 ```
 
 ## Checks before submitting
 
 ```bash
+cd softhub
 python3 -m unittest discover -s tests -v
 python3 issues_test.py --check
 python3 -m compileall -q core data package_managers shortcuts ui softhub.py issues_core.py issues_test.py
