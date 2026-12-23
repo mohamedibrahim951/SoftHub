@@ -1,40 +1,46 @@
 SoftHub repository layout
 ========================
 
-The repository root contains the user-facing README, MIT license, contribution
-guide and two documentation areas. The application source and its .gitignore
-live inside softhub/.
+The repository root contains shared mode definitions, AI/developer documentation,
+a convenience launcher and the application source. The original artwork and
+catalogue records are kept in the application folder.
 
 .
+|-- README.md                   Repository overview and launch guide
+|-- .gitignore                  Cache and generated-file exclusions only
+|-- MODE_DEFINITIONS.md          Shared Simple Mode / GUI / CLI contract
 |-- AI_DOCS/
-|   `-- PROJECT_CONTEXT.md       Project context and safe AI change guidance
-|-- CONTRIBUTING.md              Contribution guide
+|   `-- PROJECT_CONTEXT.md       Architecture and safe AI change guidance
 |-- DEV_DOCS/
-|   |-- DEVELOPMENT.md          Development, tests, install and release notes
+|   |-- DEVELOPMENT.md           Development, tests, install and release notes
 |   `-- CATALOGUE.md             Package catalogue JSONL format and maintenance
-|-- FILE_STRUCTURE.txt           This directory map
-|-- LICENSE                      MIT license
-|-- README.md                    User setup and usage
+|-- run.sh                       Repository launcher
 `-- softhub/
-    |-- assets/                  Application assets
-    |-- core/                    Core logic and services
-    |-- data/                    Package catalogue and builder data
-    |-- package_managers/        APT, DNF and Pacman integrations
-    |-- packaging/               Install and uninstall scripts
+    |-- assets/                  Original application artwork and images
+    |-- core/                    Catalogue, search, install, export and CLI logic
+    |   `-- cli.py                Full-featured command-line frontend
+    |-- data/                    JSONL catalogue and its editor
+    |-- package_managers/         APT, DNF and Pacman integrations
+    |-- packaging/               System-wide install and uninstall scripts
     |-- share/                   Desktop entry and installed icon assets
     |-- shortcuts/               Keyboard shortcut management and backends
     |-- tests/                   Automated tests
-    |-- ui/                      GTK interface components
+    |-- ui/
+    |   |-- mode_chooser.py      Startup mode selector
+    |   |-- simple_window.py     Lightweight Simple Mode
+    |   `-- main_window.py       Full graphical interface
     |-- .gitignore
     |-- CHANGELOG.md
-    |-- builder_layout.jsonl
-    |-- issues_core.py
-    |-- issues_test.py
-    `-- softhub.py               Application entry point
+    |-- CONTRIBUTING.md
+    |-- LICENSE.txt
+    |-- README.md
+    |-- run.sh                   Application-folder launcher
+    `-- softhub.py               Mode-aware application entry point
 
 Notes
 -----
-- Keep README.md, LICENSE, CONTRIBUTING.md, AI_DOCS/ and DEV_DOCS/ at repository root.
-- Run the application from inside softhub/ as documented in README.md.
-- The package catalogue files in softhub/data/ are project data, not cache files.
+- AI_DOCS/ and DEV_DOCS/ intentionally live beside (not inside) softhub/.
+- Run ./run.sh from the repository root or ./run.sh inside softhub/.
+- CLI does not import GTK or require a display server.
+- Catalogue JSONL and assets are project data, not cache files.
 - Runtime caches and Python bytecode should not be committed.
