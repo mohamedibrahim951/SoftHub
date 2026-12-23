@@ -111,6 +111,14 @@ class MainWindow(Gtk.ApplicationWindow):
         self.export_selected_button = export_selected
         self.package_header_controls.append(export_button)
 
+        simple_mode_button = Gtk.Button(label="Simple Mode")
+        simple_mode_button.set_tooltip_text("Switch to the lightweight Simple Mode interface")
+        simple_mode_button.connect(
+            "clicked",
+            lambda *_args: getattr(self.get_application(), "show_simple_mode", lambda: None)(),
+        )
+        header.pack_start(simple_mode_button)
+
         identity = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=7)
         logo_path = Path(__file__).resolve().parents[1] / "assets" / "softhub.png"
         logo = Gtk.Image.new_from_file(str(logo_path))
